@@ -17,7 +17,8 @@ const storage = multer.diskStorage({
 	},
 	filename: function (req, file, cb) {
 		let mimetype = file.mimetype.split("/")[1]
-		cb(null, file.fieldname + '-' + Date.now() + "." + mimetype)
+		req.imgName = file.fieldname + '-' + Date.now() + "." + mimetype
+		cb(null, req.imgName)
 	},
 })
 
